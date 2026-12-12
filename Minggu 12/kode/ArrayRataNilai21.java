@@ -4,13 +4,17 @@ public class ArrayRataNilai21 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int[] nilaiMhs = new int[10];
+        System.out.print("Masukkan jumlah mahasiswa: ");
+        int n = sc.nextInt();
+        int[] nilaiMhs = new int[n];
         int total = 0;
         double rata2;
 
+        int lulus = 0;
         for (int i = 0; i < nilaiMhs.length; i++) {
             System.out.print("Masukkan nilai mahasiswa ke-" + (i + 1) + ": ");
             nilaiMhs[i] = sc.nextInt();
+            if (nilaiMhs[i] > 70) lulus++;
             total += nilaiMhs[i];
         }
 
@@ -26,6 +30,7 @@ public class ArrayRataNilai21 {
         }
         System.out.println("Nilai tertinggi: " + tertinggi);
         System.out.println("Nilai terendah: " + terendah);
+        System.out.println("Jumlah mahasiswa lulus: " + lulus);
 
     }
 }

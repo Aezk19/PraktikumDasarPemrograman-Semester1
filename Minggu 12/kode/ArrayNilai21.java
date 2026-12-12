@@ -14,5 +14,16 @@ public class ArrayNilai21 {
             String status = (nilaiAkhir[i] > 70) ? "LULUS" : "TIDAK LULUS";
             System.out.println("Mahasiswa ke-" + (i + 1) + ": " + nilaiAkhir[i] + " (" + status + ")");
         }
+
+        int lulus = 0, tidakLulus = 0;
+        for (int i = 0; i < nilaiAkhir.length; i++) {
+            if (nilaiAkhir[i] > 70) {
+                lulus++;
+            } else {
+                tidakLulus ++;
+            }
+        }
+        System.out.println("Jumlah mahasiswa lulus: " + lulus);
+        System.out.println("Jumlah mahasiswa tidak lulus: " + tidakLulus);
     }
 }
