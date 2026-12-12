@@ -61,59 +61,62 @@ public class ArrayBilangan21 {
 * **Pertanyaan 1:** Jika isi masing-masing elemen array `bil` diubah dengan angka `5.0`, `12867`, `7.5`, `2000000`, apa yang terjadi? Mengapa bisa demikian?
 
 
-* **Jawab:** Yang terjadi adalah error, hal terssebut bisa terjadi karena variabel bil diinisialisasi dengan tipe data integer array sehingga hanya dapat menyimpan nilai/elemen dengan tipe integer/bulat, oleh karena itulah ketika elemen array bil diubang dengan angka desimal akan terjadi error
+  * **Jawab:** Yang terjadi adalah error, hal terssebut bisa terjadi karena variabel bil diinisialisasi dengan tipe data integer array sehingga hanya dapat menyimpan nilai/elemen dengan tipe integer/bulat, oleh karena itulah ketika elemen array bil diubang dengan angka desimal akan terjadi error
 
 
 * **Pertanyaan 2:** Modifikasi kode program di atas dengan melakukan inisialisasi elemen array sekaligus pada saat deklarasi array (tanpa `new int[4]` dan pengisian satu per satu).
 
 
-* **Jawab:** 
+  * **Jawab:** 
 
-    ```java
-    import java.util.Arrays;
+      ```java
+      import java.util.Arrays;
 
-    public class ArrayBilangan21 {
-        public static void main(String[] args) {
-            int[] bil = {5, 13, -7, 17};
+      public class ArrayBilangan21 {
+          public static void main(String[] args) {
+              int[] bil = {5, 13, -7, 17};
 
-            for (int i = 0; i < bil.length; i++) {
-                System.out.println("bil[" + i + "] = " + bil[i]);
-            }
+              for (int i = 0; i < bil.length; i++) {
+                  System.out.println("bil[" + i + "] = " + bil[i]);
+              }
 
-            for (int nilai : bil) {
-                System.out.println(nilai);
-            }
+              for (int nilai : bil) {
+                  System.out.println(nilai);
+              }
 
-            System.out.println(Arrays.toString(bil));
+              System.out.println(Arrays.toString(bil));
 
 
-        }
-    }
-    ```
+          }
+      }
+      ```
 
 
 * **Pertanyaan 3:** Ubah statement penampilan pada langkah ke-4 menjadi seperti berikut: `System.out.println("bil[" + i + "] = " + bil[i] + ", double = " + (bil[i] * 2));` Apa keluaran dari program? Jelaskan maksud dari statement tersebut.
 
 
-* **Jawab:** 
-  *  Keluarannya adalah : 
-   
-    ![Gambar Output Percobaan 1](img/1.2.png)
-Statement tersebut memiliki maksud menambahkan output print berupa double = bilangan elemen pada array ke i dikalikan dengan dua
+  * **Jawab:** 
+    *  Keluarannya adalah : 
+     
+      ![Gambar Output Percobaan 1](img/1.2.png)
+  Statement tersebut memiliki maksud menambahkan output print berupa double = bilangan elemen pada array ke i dikalikan dengan dua
 
 * **Pertanyaan 4:** Jika kondisi pada statement for-loop di atas diubah menjadi `i <= 4`, apa keluaran dari program? Mengapa demikian?
 
 
-* **Jawab:** Akan muncul error out of bounds karena pada perulangan tersebut program ingin memanggil array bil index ke 4, sedangkan array bil hanya memiliki index hingga 3
+  * **Jawab:** Akan muncul error out of bounds karena pada perulangan tersebut program ingin memanggil array bil index ke 4, sedangkan array bil hanya memiliki index hingga 3
 
 
 * **Pertanyaan 5:** Apa perbedaan antara menampilkan array menggunakan `for` loop, `foreach` loop, dan `Arrays.toString()` pada langkah ke-5? Kapan sebaiknya masing-masing digunakan?
 
 
-* **Jawab:** 
-  * `for` loop : Digunakan untuk memanggil array n
-  * `foreach` loop
-  *  `Arrays.toString()`
+  * **Jawab:** 
+    * `for` loop : output bebas diatur manual, bisa merubah elemen array.  
+Digunakan saat membutuhkan nomor indeks, ingin menggunakan array secara terbalik, hanya menampilkan beberapa elemen, atau ingin merubah nilai di dalam array.
+    * `foreach` loop : tidak bisa merubah elemen array, sintaks lebih ringkas
+Digunakan saat ingin membaca dan menampilkan semua elemen secara berurutan dari awal sampai akhir tanpa peduli indeksnya.
+    *  `Arrays.toString()` : format output otomatis, tidak bisa merubah isi array, memanggilnya cukup 1 baris kode
+Digunakan saat hanya ingin mengecek isi array untuk debugging
 
 
 
@@ -153,25 +156,43 @@ public class ArrayNilai21 {
 * **Pertanyaan 1:** Apa yang dimaksud dengan kondisi `i < nilaiAkhir.length` pada perulangan di atas?
 
 
-* **Jawab:**
+  * **Jawab:** Yang dimaksud adalah perulangan berjalan jika kondisi i kurang dari panjang array nilaiAkhir terpenuhi
 
 
 * **Pertanyaan 2:** Modifikasi program agar hanya menampilkan nilai mahasiswa yang lulus saja (`nilai > 70`), tanpa menampilkan yang tidak lulus. Jelaskan alur programnya!
 
 
-* **Jawab:**
+  * **Jawab:** 
 
 
-```java
-
-
-```
-
+    ```java
+        import java.util.Scanner;
+    
+    public class ArrayNilai21 {
+        public static void main(String[] args) {
+            int[] nilaiAkhir = new int[10];
+            Scanner sc = new Scanner(System.in);
+    
+            for (int i = 0; i < nilaiAkhir.length; i++) {
+                System.out.print("Masukkan nilai mahasiswa ke-" + (i + 1) + ": ");
+                nilaiAkhir[i] = sc.nextInt();
+            }
+    
+            for (int i = 0; i < nilaiAkhir.length; i++) {;
+                if (nilaiAkhir[i] > 70) {
+                    System.out.println("Mahasiswa ke-" + (i + 1) + ": " + nilaiAkhir[i] + " (LULUS)");
+                } 
+            }
+        }
+    }
+    
+    ```
+    Alur programnya: 1. input nilai mahasiswa ke i, setelah itu tiap elemen array akan dicek apakah nilai akhirnya lebih dari 70. jika iya maka akan diprint mahasiswa ke i (LULUS) dan jika tidak lebih dari 70 maka tidak akan ada output apa-apa
 
 * **Pertanyaan 3:** Ubah perulangan pada langkah ke-4 dan ke-5 dari `for` loop menjadi `foreach` loop. Apakah seluruh bagian program dapat diubah menjadi `foreach`? Jelaskan bagian mana yang bisa dan tidak bisa, beserta alasannya.
 
 
-* **Jawab:**
+* **Jawab:** 
 
 
 * **Pertanyaan 4:** Modifikasi program agar turut menghitung dan menampilkan jumlah mahasiswa yang lulus dan jumlah mahasiswa yang tidak lulus di akhir program.

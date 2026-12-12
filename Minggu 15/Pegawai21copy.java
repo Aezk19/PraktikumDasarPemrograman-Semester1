@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Pegawai21 {
+public class Pegawai21copy {
 
     public static void main(String[] args){
 		Scanner sc = new Scanner(System.in);
