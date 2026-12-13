@@ -10,14 +10,14 @@ public class BankSampah21 {
 		
 		double[] setoran = inputSetoran(jumlahNasabah);
 		System.out.println("----- Rekap Berat Setoran Nasabah -----");
-		tampilkanSetoran(setoran);
+		tampilSetoran(setoran);
 		System.out.println("Total setoran seluruh nasabah: " + totalSetoran(setoran) + " kg");
 		System.out.println("----- Rekap Saldo Nasabah -----");
 		for (int i = 0; i < setoran.length; i++) {
-			double saldo = hitungSaldo(setoran[i],3000);
+			double saldo = hitungSaldo(setoran[i], 3000);
 			System.out.println("Saldo nasabah " + (i + 1) + ": Rp " + saldo);
 		}
-		System.out.println("Nasabah dengan setoran terbesar: Nasabah " + nasabahTerbanyak(setoran));
+		System.out.println("Nasabah dengan setoran terbesar: Nasabah " + (nasabahTerbanyak(setoran) + 1));
 	}
 	
 	static double[] inputSetoran(int n) {
@@ -29,7 +29,7 @@ public class BankSampah21 {
 		return beratSetoran;
 	}
 	
-	static void tampilkanSetoran (double[] s) {
+	static void tampilSetoran (double[] s) {
 		for (int i = 0; i < s.length; i++) {
 			System.out.println("Berat setoran nasabah " + (i + 1) + ": " + s[i] + " kg");
 		}
@@ -53,9 +53,10 @@ public class BankSampah21 {
 		for (int i = 1; i < s.length; i++) {
 			if (s[i] > terbesar) {
 				terbesar = s[i];
-				idxTerbesar = (i + 1);
+				idxTerbesar = i;
 			}
 		}
 		return idxTerbesar;
 	}
 }
+
