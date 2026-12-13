@@ -26,9 +26,10 @@ public class BioskopWithScannerMenu21 {
                     baris = sc.nextInt();
                     System.out.print("Masukkan kolom: ");
                     kolom = sc.nextInt();
+                    sc.nextLine();
                     System.out.println("-----------------------------------");
 
-                    if (baris > penonton.length || kolom > penonton[baris-1].length || baris < 1 || kolom < 1) {
+                    if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[baris - 1].length) {
                         System.out.println("Tidak ada kursi pada baris atau kolom tersebut");
                     } else if (penonton[baris - 1][kolom - 1] == null) {
                         penonton[baris - 1][kolom - 1] = nama;
@@ -38,7 +39,7 @@ public class BioskopWithScannerMenu21 {
                     }
 
                     break;
-                
+                    
                 case 2 :
                     for (String[] barisPenonton : penonton) {
                         for (String namaPenonton : barisPenonton) {
@@ -53,7 +54,7 @@ public class BioskopWithScannerMenu21 {
                     System.out.println("-----------------------------------");
 
                     break;
-                
+                    
                 case 3 : 
                     System.out.println("Anda keluar dari menu");
                     System.out.println("===================================");
@@ -64,7 +65,7 @@ public class BioskopWithScannerMenu21 {
                     System.out.println("Input tidak valid");
             }
 
-        } while (menu < 3);
+        } while (menu != 3);
         sc.close();
     }
 }
